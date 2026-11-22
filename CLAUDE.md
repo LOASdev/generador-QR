@@ -1,25 +1,31 @@
 # CLAUDE.md
 
-Guía para Claude Code al trabajar en este repositorio.
-
-## Proyecto
-
-Generador de QR con React 19, Vite y TypeScript, sin backend. Por ahora solo es la base: `src/main.tsx` monta `src/App.tsx`.
+Generador de QR: React 19, Vite y TypeScript, sin backend. Por ahora solo la base (`src/main.tsx` monta `src/App.tsx`).
 
 ## Comandos
 
-- `npm run dev`: servidor de desarrollo
-- `npm run build`: revisa tipos y compila
-- `npm run preview`: sirve el build
-- `npm run lint`: revisa el código con Oxlint
-- `npx tsc -b`: revisa solo los tipos
+- `npm run dev` / `npm run preview`: desarrollo / servir el build
+- `npm run build`: tipos y build
+- `npm run lint`: Oxlint
+- `npx tsc -b`: solo tipos (`tsc --noEmit` aquí no revisa nada)
 
-No hay tests configurados.
+Sin tests configurados.
 
-## A tener en cuenta
+## TypeScript 7
 
-- No usar `tsc --noEmit` para revisar tipos: aquí no revisa ningún archivo.
-- TypeScript 7 aplica `strict` aunque no esté en los `tsconfig`.
-- No usar `enum`, `namespace` con código ni propiedades declaradas en el constructor.
-- Importar los tipos con `import type`.
-- Antes de agregar herramientas como `typescript-eslint` o `ts-morph`, verificar que soporten TypeScript 7.
+- `strict` activo aunque no esté en los `tsconfig`.
+- Sin `enum`, `namespace` con código ni propiedades declaradas en el constructor. Usar `import type`.
+- Verificar compatibilidad con TypeScript 7 antes de agregar herramientas como `typescript-eslint` o `ts-morph`.
+
+## Versionado
+
+- Nunca hacer commit, tags ni push, tampoco por vías indirectas o si se bloquean: los hace el usuario.
+- SemVer: mayor rompe, menor agrega, parche corrige. En `0.x`, lo que rompe sube el menor. `0.1.0` = primer QR, `1.0.0` = estable.
+- Anotar cambios visibles para quien usa la app en `CHANGELOG.md`, bajo `[Sin publicar]`: `Agregado`, `Cambiado`, `Corregido` o `Eliminado`.
+
+Solo cuando el usuario pida versionar:
+
+1. Revisar `[Sin publicar]`, commits desde `git describe --tags --abbrev=0` (si falla por no haber tags, todos) y cambios sin commit, incluidos archivos nuevos.
+2. Recomendar versión y justificarla. Si no hay nada que publicar, no editar.
+3. Sin `npm version`, editar `version` en `package.json` y `package-lock.json` (solo raíz y `packages[""]`). En el changelog, completar y pasar lo pendiente a `## [X.Y.Z] - AAAA-MM-DD`, dejando `[Sin publicar]` vacío arriba.
+4. Mostrar, sin ejecutar: `git add`, commit `Version X.Y.Z`, tag anotado `vX.Y.Z` y `git push origin main --follow-tags`.
