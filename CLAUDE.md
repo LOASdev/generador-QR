@@ -9,8 +9,6 @@ Generador de QR: React 19, Vite y TypeScript, sin backend. Por ahora solo la bas
 - `npm run lint`: Oxlint
 - `npx tsc -b`: solo tipos (`tsc --noEmit` aquí no revisa nada)
 
-Sin tests configurados.
-
 ## TypeScript 7
 
 - `strict` activo aunque no esté en los `tsconfig`.
@@ -29,3 +27,15 @@ Solo cuando el usuario pida versionar:
 2. Recomendar versión y justificarla. Si no hay nada que publicar, no editar.
 3. Sin `npm version`, editar `version` en `package.json` y `package-lock.json` (solo raíz y `packages[""]`). En el changelog, completar y pasar lo pendiente a `## [X.Y.Z] - AAAA-MM-DD`, dejando `[Sin publicar]` vacío arriba.
 4. Mostrar, sin ejecutar: `git add`, commit `Version X.Y.Z`, tag anotado `vX.Y.Z` y `git push origin main --follow-tags`.
+
+## Flujo de trabajo
+/iniciar-pair (una vez por proyecto; de nuevo para actualizar docs) → /backlog → /historia → /pair. Una historia por sesión. Nunca hacer commit.
+
+## Tests
+- `npm test` (Vitest + React Testing Library, entorno jsdom). Probar por componente.
+- Un solo test: `npx vitest run <archivo> -t "<nombre>"`
+- Sin backend ni base de datos.
+- Lo visual se verifica a mano.
+
+## Contexto del proyecto
+Antes de trabajar, lee docs/arquitectura/INDICE.md y carga SOLO los archivos de los módulos afectados. Usa los términos de docs/GLOSARIO.md.

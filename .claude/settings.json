@@ -48,6 +48,12 @@
       "PowerShell(git.exe push *)",
       "PowerShell(git send-pack *)",
       "PowerShell(gh release create *)"
+    ],
+    "allow": [
+      "Bash(npm test:*)",
+      "Bash(npx vitest run:*)",
+      "PowerShell(npm test:*)",
+      "PowerShell(npx vitest run:*)"
     ]
   }
 }
