@@ -40,4 +40,47 @@ describe('App', () => {
 
     expect(screen.getByRole('img', { name: 'QR de ejemplo' })).toBeInTheDocument()
   })
+
+  it('limita el campo Link a 2000 caracteres', () => {
+    render(<App />)
+
+    expect(screen.getByRole('textbox', { name: 'Link' })).toHaveAttribute('maxLength', '2000')
+  })
+
+  it('muestra un mensaje de error al presionar Generar QR con un link no válido', () => {
+    render(<App />)
+
+    fireEvent.change(screen.getByRole('textbox', { name: 'Link' }), {
+      target: { value: 'hola' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Generar QR' }))
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Ingresa un link válido')
+    expect(screen.getByRole('img', { name: 'QR de ejemplo' })).toBeInTheDocument()
+  })
+
+  it('quita el mensaje de error y muestra el QR al corregir el link', () => {
+    render(<App />)
+    const input = screen.getByRole('textbox', { name: 'Link' })
+    const button = screen.getByRole('button', { name: 'Generar QR' })
+
+    fireEvent.change(input, { target: { value: 'hola' } })
+    fireEvent.click(button)
+    fireEvent.change(input, { target: { value: 'https://mi-pagina.cl' } })
+    fireEvent.click(button)
+
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'QR de https://mi-pagina.cl' })).toBeInTheDocument()
+  })
+
+  it('genera el QR del link sin los espacios del inicio y el final', () => {
+    render(<App />)
+
+    fireEvent.change(screen.getByRole('textbox', { name: 'Link' }), {
+      target: { value: '  https://mi-pagina.cl  ' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Generar QR' }))
+
+    expect(screen.getByRole('img')).toHaveAttribute('aria-label', 'QR de https://mi-pagina.cl')
+  })
 })

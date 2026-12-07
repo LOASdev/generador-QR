@@ -21,6 +21,7 @@ Decisiones caras (multi-empresa, roles, offline, multi-idioma): ninguna aplica.
 
 - Nombres en inglés: componentes, archivos, carpetas, variables, funciones y props (`QrCard`, `LinkForm`). Los textos que ve el usuario, los nombres de los tests y los docs van en español.
 - Componentes en `src/components/`, uno por archivo, con export por defecto.
+- Funciones sin React (validaciones, formatos) en `src/utils/`, una por archivo, con export por defecto (`isValidLink`).
 
 ## Git
 
