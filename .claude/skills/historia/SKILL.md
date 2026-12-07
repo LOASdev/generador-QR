@@ -15,6 +15,7 @@ Refinamos una sola historia, justo antes de construirla. Tú propones y yo decid
 3. **Si necesita más de 3 criterios, no la infles: propón dividirla.** Entrega las historias nuevas en formato backlog (`Como…, quiero…, para…`) para que las agregue a mi gestor de tareas, y seguimos con la primera.
 4. **Mini plan.** Máximo 5 viñetas, sin código ni nombres de archivo. Cómo atraviesa las capas, con lo mínimo que cumple los criterios.
 5. **Espera mi aprobación.** Ajustamos hasta que diga que sí.
+6. **Guarda la historia en `HISTORIA.md`** (raíz del proyecto, ignorado por git): es la memoria de corto plazo de la historia en curso. Límpialo y escribe solo la historia nueva (nunca la agregues debajo de la anterior): el bloque aprobado y al final una sección `## Progreso` con `Estado: refinada, sin empezar` y `Siguiente paso: /pair`. Si el archivo está vacío o la historia anterior está marcada como terminada, reemplázalo sin preguntar; si tiene otra historia sin terminar, avísame y pregunta antes de reemplazarlo.
 
 ## Reglas
 

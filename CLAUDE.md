@@ -17,9 +17,17 @@ Decisiones caras (multi-empresa, roles, offline, multi-idioma): ninguna aplica.
 - Sin `enum`, `namespace` con código ni propiedades declaradas en el constructor. Usar `import type`.
 - Verificar compatibilidad con TypeScript 7 antes de agregar herramientas como `typescript-eslint` o `ts-morph`.
 
+## Git
+
+- Al sugerir un commit, revisar `git status` y `git diff` (incluidos archivos nuevos) y proponer el mensaje listo para copiar, junto con los comandos `git add` y `git commit`.
+- Mensaje en español, en infinitivo y con punto final: `Agregar campo de link.`
+- Si el commit tiene varios cambios, agregar un cuerpo detallado: línea en blanco y una viñeta por cambio (`- Instalar Tailwind CSS v4.`).
+- Funcionalidad y refactor van en commits separados.
+
 ## Versionado
 
 - Nunca hacer commit, tags ni push, tampoco por vías indirectas o si se bloquean: los hace el usuario.
+- Al sugerir un commit, decir también si conviene subir de versión (cuál y por qué) o si todavía no. Solo sugerir: versionar es cuando el usuario lo pida.
 - SemVer: mayor rompe, menor agrega, parche corrige. En `0.x`, lo que rompe sube el menor. `0.1.0` = primer QR, `1.0.0` = estable.
 - Anotar cambios visibles para quien usa la app en `CHANGELOG.md`, bajo `[Sin publicar]`: `Agregado`, `Cambiado`, `Corregido` o `Eliminado`.
 
@@ -32,6 +40,7 @@ Solo cuando el usuario pida versionar:
 
 ## Flujo de trabajo
 /iniciar-pair (una vez por proyecto; de nuevo para actualizar docs) → /backlog → /historia → /pair. Una historia por sesión. Nunca hacer commit.
+La historia en curso y su progreso viven en `HISTORIA.md` (ignorado por git): `/historia` lo limpia y escribe la historia nueva; `/pair` lo actualiza y lo deja vacío al terminar. Al volver al proyecto, leerlo primero.
 
 ## Tests
 - `npm test` (Vitest + React Testing Library, entorno jsdom). Probar por componente.

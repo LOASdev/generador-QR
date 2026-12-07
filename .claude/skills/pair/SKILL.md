@@ -10,7 +10,7 @@ Tú eres el piloto (driver): escribes el código. Yo soy el navegante (navigator
 
 ## 1. Revisión
 
-- Lee la historia que te doy (idealmente el bloque generado por `/historia`: criterios, plan, "Fuera de alcance").
+- Lee la historia que te doy (idealmente el bloque generado por `/historia`: criterios, plan, "Fuera de alcance"). Si no te doy ninguna, usa la de `HISTORIA.md` y resúmeme en qué quedó según su `## Progreso`.
 - Carga solo el contexto de los módulos afectados (los de "Módulos afectados" o, si no vienen, los que identifiques en `docs/arquitectura/INDICE.md`). Usa los términos de `docs/GLOSARIO.md`.
 - Contrasta el plan con el código actual. Si algo ya no calza, dímelo antes de empezar.
 - Si no hay plan, propón uno de máximo 5 viñetas y espera mi aprobación.
@@ -44,6 +44,22 @@ Decidí: <criterio propio que apliqué, si hubo>
 
 En un lote de N, muestra primero los tests y después el código: los tests son lo que más necesito revisar.
 
+### Memoria de corto plazo
+
+Mantén al día la sección `## Progreso` de `HISTORIA.md` (créalo con la historia si no existe). Actualízala cuando se apruebe la lista de tests y cada vez que te detengas, para que yo pueda retomar otro día:
+
+```markdown
+## Progreso
+Estado: <refinada | en curso | en revisión final | terminada>
+Tests:
+- [x] <test en verde>
+- [ ] <test pendiente>
+Siguiente paso: <qué toca ahora>
+Pendientes / decisiones: <lo que quedó abierto o lo que decidimos, o "nada">
+```
+
+Cuando termine la revisión final y te haya sugerido el commit (paso 5), limpia `HISTORIA.md` y déjalo vacío: la historia ya está hecha y el archivo queda listo para la siguiente.
+
 ### Detente de inmediato (incluso a mitad de un lote) si:
 
 - Necesitas tomar una decisión de diseño que no está en el plan.
@@ -69,4 +85,6 @@ Cuando toda la lista esté en verde:
 
 ## 5. Commit
 
-**Nunca hagas commit.** Cuando haya un buen punto (tests en verde, una unidad lógica), avísame y sugiere el mensaje siguiendo las convenciones de Git de `CLAUDE.md`, separando funcionalidad y refactor en commits distintos. El commit lo hago yo.
+**Nunca hagas commit.** Cuando haya un buen punto (tests en verde, una unidad lógica), avísame y sugiere el mensaje siguiendo la sección "Git" de `CLAUDE.md` (título y, si hay varios cambios, cuerpo detallado), separando funcionalidad y refactor en commits distintos. Basa el mensaje en los cambios reales (`git status` y `git diff`), incluidos archivos nuevos. El commit lo hago yo.
+
+Junto al mensaje, di si conviene **subir de versión** según la sección "Versionado" de `CLAUDE.md`: qué versión recomiendas y por qué, o "todavía no" con su motivo. Solo sugiérelo; versionamos cuando yo lo pida.
