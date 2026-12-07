@@ -8,3 +8,4 @@ y versionado según [SemVer](https://semver.org/lang/es/).
 ### Agregado
 
 - Configuración inicial con React, Vite y TypeScript.
+- Página con un campo para ingresar un link y un botón Generar QR (solo visual).

@@ -1,6 +1,8 @@
 # CLAUDE.md
 
-Generador de QR: React 19, Vite y TypeScript, sin backend. Por ahora solo la base (`src/main.tsx` monta `src/App.tsx`).
+Generador de QR: página para generar códigos QR a partir de un link, para quien quiera compartir un enlace. React 19, Vite y TypeScript, sin backend. Estilos con Tailwind CSS v4 (plugin `@tailwindcss/vite`, importado en `src/index.css`). `src/main.tsx` monta `src/App.tsx`, que por ahora muestra el campo Link y el botón Generar QR; la primera etapa es solo visual, sin generar QR real.
+
+Decisiones caras (multi-empresa, roles, offline, multi-idioma): ninguna aplica.
 
 ## Comandos
 
