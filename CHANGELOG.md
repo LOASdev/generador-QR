@@ -5,10 +5,16 @@ y versionado según [SemVer](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+## [0.2.0] - 2026-12-07
+
 ### Agregado
 
 - Aviso "Ingresa un link válido" al presionar Generar QR con un texto que no es un link http o https.
 - Límite de 2000 caracteres en el campo Link.
+
+### Corregido
+
+- Presionar Generar QR con un campo Link que solo tiene espacios ya no genera un QR.
 
 ## [0.1.0] - 2026-12-07
 
