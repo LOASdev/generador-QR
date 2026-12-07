@@ -9,3 +9,4 @@ y versionado según [SemVer](https://semver.org/lang/es/).
 
 - Configuración inicial con React, Vite y TypeScript.
 - Página con un campo para ingresar un link y un botón Generar QR (solo visual).
+- Card con el QR generado a partir del link, listo para escanear. Antes de generar muestra un QR de ejemplo desenfocado.

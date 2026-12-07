@@ -17,6 +17,11 @@ Decisiones caras (multi-empresa, roles, offline, multi-idioma): ninguna aplica.
 - Sin `enum`, `namespace` con código ni propiedades declaradas en el constructor. Usar `import type`.
 - Verificar compatibilidad con TypeScript 7 antes de agregar herramientas como `typescript-eslint` o `ts-morph`.
 
+## Código
+
+- Nombres en inglés: componentes, archivos, carpetas, variables, funciones y props (`QrCard`, `LinkForm`). Los textos que ve el usuario, los nombres de los tests y los docs van en español.
+- Componentes en `src/components/`, uno por archivo, con export por defecto.
+
 ## Git
 
 - Al sugerir un commit, revisar `git status` y `git diff` (incluidos archivos nuevos) y proponer el mensaje listo para copiar, junto con los comandos `git add` y `git commit`.
@@ -44,7 +49,8 @@ La historia en curso y su progreso viven en `HISTORIA.md` (ignorado por git): `/
 
 ## Tests
 - `npm test` (Vitest + React Testing Library, entorno jsdom). Probar por componente.
-- Un solo test: `npx vitest run <archivo> -t "<nombre>"`
+- Los tests y su configuración (`setupTests.ts`) van en `src/tests/`.
+- Un solo test: `npx vitest run src/tests/<archivo> -t "<nombre>"`
 - Sin backend ni base de datos.
 - Lo visual se verifica a mano.
 
