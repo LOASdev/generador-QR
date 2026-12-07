@@ -5,6 +5,8 @@ y versionado según [SemVer](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+## [0.3.0] - 2026-12-07
+
 ### Agregado
 
 - Botón Limpiar (rojo, con icono de refresh) que reemplaza a Generar QR al generar un QR: vacía el campo Link y vuelve la card al QR de ejemplo desenfocado.
