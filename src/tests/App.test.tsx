@@ -83,4 +83,50 @@ describe('App', () => {
 
     expect(screen.getByRole('img')).toHaveAttribute('aria-label', 'QR de https://mi-pagina.cl')
   })
+
+  it('cambia Generar QR por el botón Limpiar al generar un QR válido', () => {
+    render(<App />)
+
+    fireEvent.change(screen.getByRole('textbox', { name: 'Link' }), {
+      target: { value: 'https://mi-pagina.cl' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Generar QR' }))
+
+    expect(screen.getByRole('button', { name: 'Limpiar' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Generar QR' })).not.toBeInTheDocument()
+  })
+
+  it('limpia el campo Link y vuelve al QR de ejemplo al presionar Limpiar', () => {
+    render(<App />)
+    const input = screen.getByRole('textbox', { name: 'Link' })
+
+    fireEvent.change(input, { target: { value: 'https://mi-pagina.cl' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Generar QR' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Limpiar' }))
+
+    expect(input).toHaveValue('')
+    expect(screen.getByRole('img', { name: 'QR de ejemplo' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Generar QR' })).toBeInTheDocument()
+  })
+
+  it('mantiene Generar QR al presionarlo con un link no válido', () => {
+    render(<App />)
+
+    fireEvent.change(screen.getByRole('textbox', { name: 'Link' }), {
+      target: { value: 'hola' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Generar QR' }))
+
+    expect(screen.getByRole('button', { name: 'Generar QR' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Limpiar' })).not.toBeInTheDocument()
+  })
+
+  it('mantiene Generar QR al presionarlo con el campo Link vacío', () => {
+    render(<App />)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Generar QR' }))
+
+    expect(screen.getByRole('button', { name: 'Generar QR' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Limpiar' })).not.toBeInTheDocument()
+  })
 })

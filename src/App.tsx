@@ -9,7 +9,11 @@ function App() {
     <main className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
       <div className="flex w-full max-w-xl flex-col items-center gap-6">
         <QrCard link={generatedLink} />
-        <LinkForm onGenerate={setGeneratedLink} />
+        <LinkForm
+          hasQr={generatedLink !== null}
+          onGenerate={setGeneratedLink}
+          onClear={() => setGeneratedLink(null)}
+        />
       </div>
     </main>
   )
